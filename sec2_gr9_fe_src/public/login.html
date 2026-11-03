@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | SMURF Pet Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-login.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .login-card { max-width: 450px; }
+        .login-icon { background: var(--primary-ghost); color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/icon.png" alt="Logo" width="40" height="40">
+                SMURF <span>Pet Shop</span>
+            </a>
+            <nav style="flex: 1; display: flex; justify-content: center;">
+                <ul style="display: flex; gap: 40px;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="signup.html" class="btn-primary" style="margin-left: 10px; text-decoration: none;">Sign Up</a>
+            </div>
+        </div>
+    </header>
+    <main class="login-page-wrapper">
+    <div class="login-card">
+        <div class="login-icon">
+            <i data-lucide="log-in" size="32"></i>
+        </div>
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Log in to your account</p>
+
+        <form id="loginForm" class="login-form">
+            <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                    <input type="radio" name="role" value="customer" checked onchange="toggleDemoBox()"> Customer
+                </label>
+                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                    <input type="radio" name="role" value="admin" onchange="toggleDemoBox()"> Admin
+                </label>
+            </div>
+
+            <div>
+                 <p class="form-label">Username</p>
+                 <div class="input-wrapper">
+                    <i data-lucide="user" size="18" color="var(--text-muted)"></i>
+                    <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                 </div>
+            </div>
+
+            <div>
+                 <p class="form-label">Password</p>
+                 <div class="input-wrapper">
+                    <i data-lucide="lock" size="18" color="var(--text-muted)"></i>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                 </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="padding: 15px; margin-top: 15px; width: 100%;">Log In</button>
+        </form>
+
+        <div id="demoBox" style="display: none; margin-top: 15px; padding: 10px; background: #fff3cd; border: 1px solid #ffe69c; border-radius: 4px; font-size: 14px; text-align: center; color: #856404;">
+            Demo credentials: <b>admin / admin</b>
+        </div>
+
+        <p style="margin-top: 25px; font-size: 14px; color: var(--text-muted);">
+            Don't have an account? <a href="signup.html" style="text-decoration: none;"><span style="color: var(--primary); cursor: pointer; font-weight: 600;">Sign Up</span></a>
+        </p>
+
+        <a href="index.html" class="back-link" style="margin-top: 20px;"><i data-lucide="arrow-left" size="14"></i> Back to Store</a>
+    </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="js/main.js?v=2.1"></script>
+    <script src="js/auth.js?v=1.0"></script>
+    <script>
+        lucide.createIcons();
+        function toggleDemoBox() {
+            const role = document.querySelector('input[name="role"]:checked').value;
+            document.getElementById('demoBox').style.display = role === 'admin' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

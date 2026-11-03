@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMURF Pet Shop | Premium Pet Food & Supplies</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/index.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/icon.png" alt="Logo" width="40" height="40">
+                SMURF <span>Pet Shop</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-bar">
+                    <i data-lucide="search" size="18"></i>
+                    <input type="text" id="headerSearch" placeholder="Search product...">
+                </div>
+                <a href="login.html" id="loginLink" class="nav-auth-link">Log In</a>
+                <button id="signupBtn" class="btn-primary">Sign Up</button>
+                <div style="display: flex; gap: 15px; align-items: center; margin-left: 10px;">
+                    <i data-lucide="heart" size="24" style="cursor: pointer;"></i>
+                    <div style="position: relative; cursor: pointer;">
+                        <i data-lucide="shopping-cart" size="24"></i>
+                        <span style="position: absolute; top: -8px; right: -8px; background: var(--primary); color: white; font-size: 10px; padding: 2px 5px; border-radius: 10px;">2</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">New Arrivals in Stock</span>
+                <h1>A pet store with <span>everyfood</span> you need</h1>
+                <p>Quality food, fun toys, and essential accessories for your furry friends. We bring joy to pets and their owners.</p>
+                <div class="hero-btn-group">
+                    <a href="search.html" class="btn-primary">Shop Now</a>
+                    <a href="about.html" class="btn-white">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-container">
+                    <img src="images/hero-pets.jpg" alt="Pets">
+                    <!-- Float elements -->
+                    <div class="hero-float-card">
+                        <div class="hero-float-icon">
+                            <i data-lucide="award" color="#FF8000"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 14px;">Premium Quality</div>
+                            <div style="font-size: 12px; color: var(--text-muted);">100% Organic Food</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop by Pet -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>Shop by Pet</h2>
+                    <p style="color: var(--text-muted);">Choose your category</p>
+                </div>
+                <a href="search.html" style="color: var(--primary); font-weight: 600;">View all categories</a>
+            </div>
+
+            <div class="category-grid">
+                <a href="search.html?pet=Dog" class="category-card">
+                    <span class="category-icon">🐶</span>
+                    <div class="category-label">Dog</div>
+                </a>
+                <a href="search.html?pet=Cat" class="category-card">
+                    <span class="category-icon">🐱</span>
+                    <div class="category-label">Cat</div>
+                </a>
+                <a href="search.html?pet=Bird" class="category-card">
+                    <span class="category-icon">🦜</span>
+                    <div class="category-label">Bird</div>
+                </a>
+                <a href="search.html?pet=Fish" class="category-card">
+                    <span class="category-icon">🐠</span>
+                    <div class="category-label">Fish</div>
+                </a>
+                <a href="search.html?pet=Small Pet" class="category-card">
+                    <span class="category-icon">🐹</span>
+                    <div class="category-label">Small Pet</div>
+                </a>
+                <a href="search.html?pet=Rabbit" class="category-card">
+                    <span class="category-icon">🐰</span>
+                    <div class="category-label">Rabbit</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products-section products-section-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <a href="search.html" style="color: var(--primary); font-weight: 600;">View All</a>
+            </div>
+
+            <div id="featuredGrid" class="product-grid">
+                <!-- Products will be loaded here -->
+                <div style="text-align: center; grid-column: span 4; padding: 40px;">Loading products...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-container">
+        <div class="container" style="text-align: center;">
+            <p style="text-transform: uppercase; font-size: 12px; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 30px;">Trusted Brands We Love</p>
+            <div class="brands-grid">
+                <span class="brand-text">SMARTHEART</span>
+                <span class="brand-text">ME-O</span>
+                <span class="brand-text">LUVCARE</span>
+                <span class="brand-text">APRO</span>
+                <span class="brand-text">LUCKY FISH</span>
+                <span class="brand-text">SAITEKI</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">
+                         SMURF <span>Pet Shop</span>
+                    </div>
+                    <p>Quality pet food for your beloved pets. Specialized in Dog, Cat, Bird, and Small pets.</p>
+                    <div class="social-icons-group">
+                        <div class="social-icon-circle"><i data-lucide="facebook" size="20"></i></div>
+                        <div class="social-icon-circle"><i data-lucide="instagram" size="20"></i></div>
+                        <div class="social-icon-circle"><i data-lucide="twitter" size="20"></i></div>
+                    </div>
+                </div>
+                <!-- ... rests remains same ... -->
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="search.html?category=Dry%20Food">Dry Food</a></li>
+                        <li><a href="search.html?category=Pellets">Pellets</a></li>
+                        <li><a href="search.html?category=Treats">Treats</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="footer-links" style="color: var(--text-muted); font-size: 14px;">
+                        <li style="display: flex; align-items: center; gap: 10px;"><i data-lucide="map-pin" size="16"></i> Salaya Nakhon Pathom, Thailand</li>
+                        <li style="display: flex; align-items: center; gap: 10px;"><i data-lucide="phone" size="16"></i> +66 12 345 6789</li>
+                        <li style="display: flex; align-items: center; gap: 10px;"><i data-lucide="mail" size="16"></i> smurfpetshop@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smurf Pet Shop. All rights reserved. Developed by <b>Faculty of ICT Students</b>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="js/main.js?v=2.1"></script>
+    <script src="js/auth.js?v=1.0"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

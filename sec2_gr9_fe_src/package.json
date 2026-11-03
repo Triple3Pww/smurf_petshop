@@ -1,0 +1,13 @@
+{
+  "name": "smurf-pet-shop-frontend",
+  "version": "1.0.0",
+  "description": "ITCS223 Project Phase II — SMURF Pet Shop front-end static server.",
+  "main": "frontend-server.js",
+  "scripts": {
+    "start": "node frontend-server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1"
+  }
+}

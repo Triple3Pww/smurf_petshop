@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | SMURF Pet Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Header (Same as index) -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/icon.png" alt="Logo" width="40" height="40">
+                SMURF <span>Pet Shop</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <i data-lucide="search" size="18"></i>
+                    <input type="text" id="headerSearch" placeholder="Search product...">
+                </div>
+                <div style="display: flex; gap: 15px; align-items: center; margin-left: 10px;">
+                    <i data-lucide="heart" size="24" style="cursor: pointer;"></i>
+                    <div style="position: relative; cursor: pointer;">
+                        <i data-lucide="shopping-cart" size="24"></i>
+                        <span style="position: absolute; top: -8px; right: -8px; background: var(--primary); color: white; font-size: 10px; padding: 2px 5px; border-radius: 10px;">2</span>
+                    </div>
+                    <a href="login.html" id="loginLink" class="nav-auth-link" style="margin-left: 10px;">Log In</a>
+                    <button id="signupBtn" class="btn-primary" style="margin-left: 10px;">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container detail-main">
+        <!-- Breadcrumbs -->
+        <div class="breadcrumb-nav">
+            <a href="index.html">Home</a> / <a href="search.html" id="breadcrumbPet">Pet</a> / <a href="search.html" id="breadcrumbCat">Category</a> / <span id="breadcrumbName">Product Name</span>
+        </div>
+
+        <div class="product-detail-layout">
+            <!-- Left: Images -->
+            <div class="detail-gallery">
+                <div class="thumbnail-stack">
+                    <div class="thumb-item active"><img src="https://placehold.co/80x80" width="100%" alt="Thumb"></div>
+                    <div class="thumb-item"><img src="https://placehold.co/80x80" width="100%" alt="Thumb"></div>
+                </div>
+                <div class="main-image-wrapper">
+                    <img id="mainProductImage" src="https://placehold.co/600x600" class="product-main-img" alt="Main Product">
+                </div>
+            </div>
+
+            <!-- Right: Info -->
+            <div class="detail-content">
+                <span id="productBrandLabel" class="brand-label">BRAND</span>
+                <h1 id="productNameTitle" class="product-title">Product Name</h1>
+                
+                <div class="rating-row">
+                    <i data-lucide="star" fill="#FFD700" size="18"></i>
+                    <i data-lucide="star" fill="#FFD700" size="18"></i>
+                    <i data-lucide="star" fill="#FFD700" size="18"></i>
+                    <i data-lucide="star" fill="#FFD700" size="18"></i>
+                    <i data-lucide="star" fill="#FFD700" size="18"></i>
+                    <span id="productRatingVal" class="rating-text">(4.6)</span>
+                </div>
+
+                <p id="productDescription" class="product-desc">Loading description...</p>
+
+                <div class="price-display" id="currentPrice">฿279</div>
+
+                <div style="margin-top: 30px;">
+                    <p class="selection-title">Select Weight</p>
+                    <div class="weight-selector" id="weightContainer">
+                        <!-- Weight buttons via JS -->
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <div class="quantity-pill">
+                        <button class="quantity-btn">-</button>
+                        <input type="text" value="1" class="quantity-input">
+                        <button class="quantity-btn">+</button>
+                    </div>
+                    <button class="btn-primary" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i data-lucide="shopping-cart" size="18"></i> Add to Cart
+                    </button>
+                    <button class="wishlist-circle-btn">
+                        <i data-lucide="heart" size="20"></i>
+                    </button>
+                </div>
+
+                <button class="buy-now-btn">Buy Now</button>
+
+                <div class="trust-badges">
+                    <div class="badge-item">
+                        <i data-lucide="truck" size="18" color="var(--primary)"></i>
+                        <span>Free delivery on orders over ฿999</span>
+                    </div>
+                    <div class="badge-item">
+                        <i data-lucide="shield-check" size="18" color="var(--primary)"></i>
+                        <span>100% Genuine, direct from brand</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <section class="recommendations-section">
+            <div class="section-header">
+                <h2>You may also like</h2>
+                <a href="search.html" style="color: var(--primary); font-weight: 600;">View all</a>
+            </div>
+            <div id="recommendationGrid" class="product-grid">
+                <!-- Recommendations loaded via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer same as previous turn's footer but summarized forbrevity -->
+    <footer class="footer-refined">
+        <div class="container">
+            <div class="footer-grid">
+                 <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">
+                         SMURF <span>Pet Shop</span>
+                    </div>
+                    <p>Quality pet food for your beloved pets.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="js/main.js?v=2.1"></script>
+    <script src="js/product.js?v=2.1"></script>
+    <script src="js/auth.js?v=1.0"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

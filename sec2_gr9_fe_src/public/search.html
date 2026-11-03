@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find the Perfect Food | SMURF Pet Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/search.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/icon.png" alt="Logo" width="40" height="40">
+                SMURF <span>Pet Shop</span>
+            </a>
+            <nav style="flex: 1; display: flex; justify-content: center;">
+                <ul style="display: flex; gap: 40px;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html" style="color: var(--primary);">Search</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                 <div style="display: flex; align-items: center; gap: 20px;">
+                    <i data-lucide="search" size="24"></i>
+                    <i data-lucide="heart" size="24"></i>
+                    <div style="position: relative;">
+                        <i data-lucide="shopping-cart" size="24"></i>
+                        <span style="position: absolute; top: -10px; right: -10px; background: var(--primary); color: white; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700;">2</span>
+                    </div>
+                    <a href="login.html" id="loginLink" class="nav-auth-link">Log In</a>
+                    <button id="signupBtn" class="btn-primary">Sign Up</button>
+                 </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header (Image 4 Context) -->
+    <section class="search-page-header">
+        <div class="container">
+            <div class="breadcrumb-container">
+                <a href="index.html" class="breadcrumb-link">Home</a> / <span class="breadcrumb-link">Search</span>
+            </div>
+            <h1 class="search-title">Find the Perfect Food</h1>
+            <p class="search-subtitle">Use the filters below to narrow down the best nutrition for your pet based on their specific needs.</p>
+        </div>
+    </section>
+
+    <!-- Search Card (Image 4) -->
+    <div class="container">
+        <form id="topSearchForm" class="search-card">
+            <div class="search-field-grid">
+                <div class="input-group" style="grid-column: span 3;">
+                    <label>Product Name</label>
+                    <input type="text" id="searchInputField" placeholder="Enter product name...">
+                </div>
+                <!-- ... other selects ... -->
+                 <div class="input-group">
+                    <label>Pet Type</label>
+                    <select id="petTypeSelect">
+                        <option value="">Select Pet Type</option>
+                        <option value="Dog">Dog</option>
+                        <option value="Cat">Cat</option>
+                        <option value="Bird">Bird</option>
+                        <option value="Fish">Fish</option>
+                        <option value="Rabbit">Rabbit</option>
+                        <option value="Small Pet">Small Pet</option>
+                    </select>
+                </div>
+                 <div class="input-group">
+                    <label>Food Category</label>
+                    <select id="foodCatSelect">
+                        <option value="">Any</option>
+                    </select>
+                </div>
+                 <div class="input-group">
+                    <label>Brand</label>
+                    <select id="brandSelect">
+                        <option value="">Any</option>
+                    </select>
+                </div>
+                 <div class="input-group">
+                    <label>Package Weight</label>
+                    <select id="weightSelect">
+                        <option value="">Any</option>
+                    </select>
+                </div>
+                 <div class="input-group">
+                    <label>Price Range (฿)</label>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="number" id="minPriceInput" placeholder="Min" style="width: 100%;">
+                        <span>-</span>
+                        <input type="number" id="maxPriceInput" placeholder="Max" style="width: 100%;">
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer;">
+                    <input type="checkbox" id="inStockOnly" style="width: 18px; height: 18px; accent-color: var(--primary);"> In Stock Only
+                </label>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <button id="resetFilters" type="button" class="btn-ghost" style="border: none; background: #edeff2; padding: 12px 30px; border-radius: 8px; font-weight: 600; cursor: pointer;">CLEAR</button>
+                    <button id="searchBtn" type="submit" class="btn-primary" style="padding: 12px 40px; border-radius: 8px; font-weight: 700; display: flex; align-items: center; gap: 10px;">
+                        <i data-lucide="search" size="18"></i> SEARCH
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Paw Separator -->
+    <div class="paw-separator">
+        <i data-lucide="paw-print" size="24" style="margin: 0 5px;"></i>
+        <i data-lucide="paw-print" size="32" style="margin: 0 5px; color: var(--gray-200);"></i>
+        <i data-lucide="paw-print" size="24" style="margin: 0 5px;"></i>
+    </div>
+
+    <!-- Results Section -->
+    <main class="container results-layout">
+        <!-- Sidebar (populated dynamically by search.js) -->
+        <aside>
+            <div class="filter-section">
+                <div class="filter-title">Pet Type</div>
+                <div id="sidebarPetList" class="filter-list"></div>
+            </div>
+            <div class="filter-section">
+                <div class="filter-title">Category</div>
+                <div id="sidebarCategoryList" class="filter-list"></div>
+            </div>
+            <div class="filter-section">
+                <div class="filter-title">Brand</div>
+                <div id="sidebarBrandList" class="filter-list"></div>
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <section>
+            <div class="results-header">
+                <h2 id="resultsTitle" class="results-title">Search Results</h2>
+                <div class="sort-container">
+                    <span class="sort-label">Sort by:</span>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="">Most Relevant</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="searchResults" class="product-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <!-- Products loaded here -->
+            </div>
+
+            <div id="paginationContainer" class="pagination-container"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-refined">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">
+                         SMURF <span>Pet Shop</span>
+                    </div>
+                    <p>Quality pet food for your beloved pets.</p>
+                </div>
+                <!-- ... rests ... -->
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="js/main.js?v=2.2"></script>
+    <script src="js/search.js?v=2.2"></script>
+    <script src="js/auth.js?v=1.1"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

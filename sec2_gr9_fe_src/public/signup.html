@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Sign Up | SMURF Pet Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-login.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .login-card { max-width: 450px; }
+        .login-icon { background: var(--primary-ghost); color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/icon.png" alt="Logo" width="40" height="40">
+                SMURF <span>Pet Shop</span>
+            </a>
+            <nav style="flex: 1; display: flex; justify-content: center;">
+                <ul style="display: flex; gap: 40px;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="login.html" class="btn-primary" style="margin-left: 10px; text-decoration: none;">Log In</a>
+            </div>
+        </div>
+    </header>
+    <main class="login-page-wrapper">
+    <div class="login-card">
+        <div class="login-icon">
+            <i data-lucide="user-plus" size="32"></i>
+        </div>
+        <h1>Create Account</h1>
+        <p class="subtitle">Join our community of pet lovers</p>
+
+        <form id="signupForm" class="login-form">
+            <div>
+                 <p class="form-label">Username</p>
+                 <div class="input-wrapper">
+                    <i data-lucide="user" size="18" color="var(--text-muted)"></i>
+                    <input type="text" id="username" placeholder="Choose a username" required>
+                 </div>
+            </div>
+
+            <div>
+                 <p class="form-label">Email Address</p>
+                 <div class="input-wrapper">
+                    <i data-lucide="mail" size="18" color="var(--text-muted)"></i>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                 </div>
+            </div>
+
+            <div>
+                 <p class="form-label">Password</p>
+                 <div class="input-wrapper">
+                    <i data-lucide="lock" size="18" color="var(--text-muted)"></i>
+                    <input type="password" id="password" placeholder="Create a password" required>
+                 </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="padding: 15px; margin-top: 15px; width: 100%;">Sign Up</button>
+        </form>
+
+        <p style="margin-top: 25px; font-size: 14px; color: var(--text-muted);">
+            Already have an account? <a href="login.html" style="text-decoration: none;"><span style="color: var(--primary); cursor: pointer; font-weight: 600;">Log In</span></a>
+        </p>
+
+        <a href="index.html" class="back-link" style="margin-top: 20px;"><i data-lucide="arrow-left" size="14"></i> Back to Store</a>
+    </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="js/main.js?v=2.1"></script>
+    <script src="js/auth.js?v=1.0"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
